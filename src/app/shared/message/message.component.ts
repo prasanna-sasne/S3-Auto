@@ -6,6 +6,7 @@ import {Component, OnInit,
 	import * as SockJS from 'sockjs-client';
 	import {ChatMessageService} from '../../services/chat-message.service';
     import { NotifyHeaderService } from '../../services/notify-header.service';
+    import { environment } from '../../../environments/environment';
     
 	@Component({
 		selector: 'app-message',
@@ -60,7 +61,7 @@ import {Component, OnInit,
             }
 
             public ngOnInit(): void {
-                this.webSocketEndPoint = 'http://s3auto-env.eba-dqkeutck.us-east-2.elasticbeanstalk.com/uvp/ws';
+                this.webSocketEndPoint = environment.apiUrl + '/uvp/ws';
                 this.topic = '/topic/messages/';
                 this.connect();
                 this.getUserChatHistory();
